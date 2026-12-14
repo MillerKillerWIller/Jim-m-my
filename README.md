@@ -1,3 +1,7 @@
+Jim-m-my bundles upscaling technologies (XeSS/FSR/DLSS, plus a custom low-budget scaling engine), per-game profiles with auto-detection and configuration import, system tweaks/services/recovery tools, process management, performance monitoring with an OSD, and native Vulkan/D3D11 hooks—all within a modern WPF application. It is completely free and open-source, with no paid external dependencies.
+
+
+
 # Jim-m-my — Windows Gaming Optimizer
 
 Jim-m-my ist eine WinForms-Anwendung für Windows 10/11 (x64), die
