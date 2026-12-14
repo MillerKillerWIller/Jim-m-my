@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\vulkan_layer\vk_layer_manifest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\common\ipc_named_pipe.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\common\config_parser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\common\logging.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{065FEC69-E1AA-387D-8B34-B496C901CE7F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

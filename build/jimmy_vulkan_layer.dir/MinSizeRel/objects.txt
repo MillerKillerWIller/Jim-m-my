@@ -1,0 +1,6 @@
+G:/KI Projekte/Local Projekt/Jim-m-my/build/jimmy_vulkan_layer.dir/MinSizeRel/jimmy_vulkan_layer.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/build/jimmy_vulkan_layer.dir/MinSizeRel/vk_layer_hooks.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/build/jimmy_vulkan_layer.dir/MinSizeRel/ipc_named_pipe.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/build/jimmy_vulkan_layer.dir/MinSizeRel/config_parser.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/build/jimmy_vulkan_layer.dir/MinSizeRel/logging.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/jimmy_vulkan_layer.def

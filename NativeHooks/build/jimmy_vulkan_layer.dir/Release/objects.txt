@@ -1,0 +1,6 @@
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/jimmy_vulkan_layer.dir/Release/jimmy_vulkan_layer.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/jimmy_vulkan_layer.dir/Release/vk_layer_hooks.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/jimmy_vulkan_layer.dir/Release/ipc_named_pipe.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/jimmy_vulkan_layer.dir/Release/config_parser.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/jimmy_vulkan_layer.dir/Release/logging.obj
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/jimmy_vulkan_layer.def

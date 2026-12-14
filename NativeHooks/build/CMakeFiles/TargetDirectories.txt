@@ -1,0 +1,13 @@
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/minhook.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/jimmy_vulkan_layer.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/fsr_upscale_spirv.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/fsr3_framegen_spirv.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/xess_upscale_spirv.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/vulkan_layer_manifest.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/jimmy_manifest_generator.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/jimmy_d3d11_hook.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/jimmy_config_selftest.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/jimmy_d3d11_hook_smoketest.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/INSTALL.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/ALL_BUILD.dir
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/ZERO_CHECK.dir

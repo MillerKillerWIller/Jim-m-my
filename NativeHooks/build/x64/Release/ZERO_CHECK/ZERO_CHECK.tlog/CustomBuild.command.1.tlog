@@ -1,0 +1,10 @@
+^G:\KI PROJEKTE\LOCAL PROJEKT\JIM-M-MY\NATIVEHOOKS\BUILD\CMAKEFILES\2650FBC0ECF01A99E45841661E2EDA68\GENERATE.STAMP.RULE
+setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/JimMyNativeHooks.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

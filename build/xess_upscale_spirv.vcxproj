@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{56723A62-8498-3A0A-9688-D13386AD5553}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>xess_upscale_spirv</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\include;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party;C:\VulkanSDK\1.4.363.1\Include;G:\KI Projekte\Local Projekt\Jim-m-my\Intel XeSS SDK 3\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\include;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party;C:\VulkanSDK\1.4.363.1\Include;G:\KI Projekte\Local Projekt\Jim-m-my\Intel XeSS SDK 3\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\include;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party;C:\VulkanSDK\1.4.363.1\Include;G:\KI Projekte\Local Projekt\Jim-m-my\Intel XeSS SDK 3\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\include;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party;C:\VulkanSDK\1.4.363.1\Include;G:\KI Projekte\Local Projekt\Jim-m-my\Intel XeSS SDK 3\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3862499b09f2a9933bd7b7d96a894945\xess_upscale.spv.rule">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Compiling shader G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/xess_upscale.comp to SPIR-V</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+C:\VulkanSDK\1.4.363.1\Bin\glslangValidator.exe -V "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/xess_upscale.comp" -o "G:/KI Projekte/Local Projekt/Jim-m-my/build/bin/shaders/xess_upscale.spv" --target-env vulkan1.3
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\vulkan_layer\xess_upscale.comp;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\bin\shaders\xess_upscale.spv</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Compiling shader G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/xess_upscale.comp to SPIR-V</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+C:\VulkanSDK\1.4.363.1\Bin\glslangValidator.exe -V "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/xess_upscale.comp" -o "G:/KI Projekte/Local Projekt/Jim-m-my/build/bin/shaders/xess_upscale.spv" --target-env vulkan1.3
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\vulkan_layer\xess_upscale.comp;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\bin\shaders\xess_upscale.spv</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Compiling shader G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/xess_upscale.comp to SPIR-V</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+C:\VulkanSDK\1.4.363.1\Bin\glslangValidator.exe -V "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/xess_upscale.comp" -o "G:/KI Projekte/Local Projekt/Jim-m-my/build/bin/shaders/xess_upscale.spv" --target-env vulkan1.3
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\vulkan_layer\xess_upscale.comp;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\bin\shaders\xess_upscale.spv</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Compiling shader G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/xess_upscale.comp to SPIR-V</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+C:\VulkanSDK\1.4.363.1\Bin\glslangValidator.exe -V "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/src/vulkan_layer/xess_upscale.comp" -o "G:/KI Projekte/Local Projekt/Jim-m-my/build/bin/shaders/xess_upscale.spv" --target-env vulkan1.3
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\vulkan_layer\xess_upscale.comp;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\bin\shaders\xess_upscale.spv</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\a35242d5ebe0273748c9a92a257f93e5\xess_upscale_spirv.rule">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'"></Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\bin\shaders\xess_upscale.spv;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\xess_upscale_spirv</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <VerifyInputsAndOutputsExist Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</VerifyInputsAndOutputsExist>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'"></Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\bin\shaders\xess_upscale.spv;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\xess_upscale_spirv</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <VerifyInputsAndOutputsExist Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</VerifyInputsAndOutputsExist>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'"></Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\bin\shaders\xess_upscale.spv;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\xess_upscale_spirv</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <VerifyInputsAndOutputsExist Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</VerifyInputsAndOutputsExist>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'"></Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\bin\shaders\xess_upscale.spv;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\xess_upscale_spirv</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+      <VerifyInputsAndOutputsExist Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</VerifyInputsAndOutputsExist>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/build" --check-stamp-file "G:/KI Projekte/Local Projekt/Jim-m-my/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">A:\CMake\share\cmake-3.31\Modules\CMakeCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCXXInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeGenericSystem.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeRCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\CMakeCommonCompilerMacros.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;A:\CMake\share\cmake-3.31\Modules\FindVulkan.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCXXLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\layer_manifest.json.in;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeCXXCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeRCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/build" --check-stamp-file "G:/KI Projekte/Local Projekt/Jim-m-my/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">A:\CMake\share\cmake-3.31\Modules\CMakeCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCXXInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeGenericSystem.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeRCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\CMakeCommonCompilerMacros.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;A:\CMake\share\cmake-3.31\Modules\FindVulkan.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCXXLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\layer_manifest.json.in;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeCXXCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeRCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/build" --check-stamp-file "G:/KI Projekte/Local Projekt/Jim-m-my/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">A:\CMake\share\cmake-3.31\Modules\CMakeCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCXXInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeGenericSystem.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeRCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\CMakeCommonCompilerMacros.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;A:\CMake\share\cmake-3.31\Modules\FindVulkan.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCXXLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\layer_manifest.json.in;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeCXXCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeRCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/build" --check-stamp-file "G:/KI Projekte/Local Projekt/Jim-m-my/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">A:\CMake\share\cmake-3.31\Modules\CMakeCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCXXInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeGenericSystem.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeRCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\CMakeCommonCompilerMacros.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;A:\CMake\share\cmake-3.31\Modules\FindVulkan.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCXXLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\layer_manifest.json.in;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeCXXCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeRCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\3.31.5\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="G:\KI Projekte\Local Projekt\Jim-m-my\build\CMakeFiles\xess_upscale_spirv">
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="G:\KI Projekte\Local Projekt\Jim-m-my\build\ZERO_CHECK.vcxproj">
+      <Project>{478ADB75-EF9E-3B4C-85BE-3D1CE4134092}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

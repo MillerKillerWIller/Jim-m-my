@@ -1,0 +1,55 @@
+#version 460
+
+layout(set = 0, binding = 0) uniform sampler2D inputImage;
+layout(set = 0, binding = 5, rgba8) uniform image2D outputImage;
+
+layout(push_constant) uniform PushConstants {
+    vec2 scale;
+    float sharpness;
+    uint mode;
+    uint frameGenMode;
+    uint quality;
+    uint frameIndex;
+} pushConstants;
+
+void main() {
+    ivec2 coord = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 dims = imageSize(outputImage);
+    
+    if (gl_GlobalInvocationID.x >= uint(imageSize(outputImage).x) || 
+        gl_GlobalInvocationID.y >= uint(imageSize(outputImage).y)) {
+        return;
+    }
+    
+    if (pushConstants.mode == 0) {
+        vec2 uv = vec2(gl_GlobalInvocationID.xy) / vec2(imageSize(outputImage));
+        vec4 color = texture(inputImage, uv);
+        imageStore(outputImage, ivec2(gl_GlobalInvocationID.xy), color);
+        return;
+    }
+    
+    if (pushConstants.mode == 3) { // XeSS
+        ivec2 coord = ivec2(gl_GlobalInvocationID.xy);
+        ivec2 dims = imageSize(outputImage);
+        
+        if (gl_GlobalInvocationID.x >= uint(imageSize(outputImage).x) || 
+            gl_GlobalInvocationID.y >= uint(imageSize(outputImage).y)) {
+            return;
+        }
+        
+        vec2 uv = (vec2(gl_GlobalInvocationID.xy) + 0.5) / vec2(imageSize(outputImage));
+        vec2 scale = pushConstants.scale;
+        
+        vec2 srcUV = uv * vec2(pushConstants.scale);
+        float maxU = 1.0 - 1.0 / float(textureSize(inputImage, 0).x);
+        float maxV = 1.0 - 1.0 / float(textureSize(inputImage, 0).y);
+        srcUV.x = clamp(srcUV.x, 0.0, maxU);
+        srcUV.y = clamp(srcUV.y, 0.0, maxV);
+        
+        vec4 color = texture(inputImage, srcUV);
+        
+        imageStore(outputImage, ivec2(gl_GlobalInvocationID.xy), vec4(0.0, 0.0, 1.0, 1.0));
+    } else {
+        imageStore(outputImage, ivec2(gl_GlobalInvocationID.xy), vec4(1.0, 1.0, 1.0, 1.0));
+    }
+}

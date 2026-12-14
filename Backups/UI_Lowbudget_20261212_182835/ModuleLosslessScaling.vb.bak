@@ -1,0 +1,910 @@
+Imports System
+Imports System.IO
+Imports System.Drawing
+Imports System.Windows.Forms
+Imports System.Text.Json
+Imports System.Text.Json.Serialization
+Imports Jim_m_my.Core
+
+Namespace Jim_m_my.UI.Modules
+
+    ''' <summary>
+    ''' Integration mit der installierten Lossless Scaling Windows App (Steam).
+    ''' KEIN Code aus lsfg-vk (CC BY-NC-ND 4.0) - nur Config/CLI der offiziellen App.
+    ''' </summary>
+    Public Class ModuleLosslessScaling
+        Inherits UserControl
+
+        Private ReadOnly _changeLog As ChangeLogManager
+        Private _lsInstalled As Boolean = False
+        Private _lsPath As String = ""
+        Private _lsConfigPath As String = ""
+        Private _lsVersion As String = ""
+
+        ' UI Controls
+        Private lblStatus As Label
+        Private lblVersion As Label
+        Private lblInstallPath As Label
+        Private btnRefresh As Button
+        Private btnOpenConfig As Button
+        Private btnOpenApp As Button
+        Private grpGlobalSettings As GroupBox
+        Private chkEnableLSFG As CheckBox
+        Private chkAutoStart As CheckBox
+        Private cmbScalingType As ComboBox
+        Private cmbFrameGen As ComboBox
+        Private numScaleFactor As NumericUpDown
+        Private btnApplyGlobal As Button
+        Private dgvGameProfiles As DataGridView
+        Private btnAddGame As Button
+        Private btnRemoveGame As Button
+        Private btnEditGame As Button
+        Private lblInfo As Label
+
+        ''' <summary>Initializes a new instance with the given change log manager.</summary>
+        Public Sub New(changeLog As ChangeLogManager)
+            _changeLog = changeLog
+            InitializeComponent()
+            LoadLosslessScalingInfo()
+            LoadGlobalSettings()
+            LoadGameProfiles()
+        End Sub
+
+        Private Sub InitializeComponent()
+            Me.Dock = DockStyle.Fill
+            Me.BackColor = Color.FromArgb(18, 18, 24)
+            Me.ForeColor = Color.White
+            Me.Font = New Font("Segoe UI", 9F)
+            Me.AutoScroll = True
+
+            ' Main layout using TableLayoutPanel for responsive design
+            Dim pnlMain As New TableLayoutPanel With {
+                .Dock = DockStyle.Fill,
+                .ColumnCount = 1,
+                .RowCount = 6,
+                .BackColor = Color.Transparent,
+                .AutoSize = True,
+                .GrowStyle = TableLayoutPanelGrowStyle.AddRows
+            }
+            pnlMain.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Header
+            pnlMain.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Status
+            pnlMain.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Global Settings
+            pnlMain.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Game Profiles Grid
+            pnlMain.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Profile Buttons
+            pnlMain.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Info
+
+            ' Row 0: Header
+            Dim lblHeader = New Label With {
+                .Text = "Lossless Scaling Integration",
+                .Font = New Font("Segoe UI", 14, FontStyle.Bold),
+                .ForeColor = Color.FromArgb(0, 200, 120),
+                .AutoSize = True,
+                .Margin = New Padding(20, 15, 20, 10)
+            }
+            pnlMain.Controls.Add(lblHeader, 0, 0)
+
+            ' Row 1: Status Section
+            Dim pnlStatusSection As New TableLayoutPanel With {
+                .ColumnCount = 1,
+                .RowCount = 4,
+                .AutoSize = True,
+                .BackColor = Color.Transparent,
+                .Margin = New Padding(20, 0, 20, 10)
+            }
+            pnlStatusSection.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Section title
+            pnlStatusSection.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Status
+            pnlStatusSection.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Version
+            pnlStatusSection.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Install Path
+
+            Dim lblStatusTitle = New Label With {
+                .Text = "Installationsstatus",
+                .Font = New Font("Segoe UI", 10, FontStyle.Bold),
+                .ForeColor = Color.FromArgb(0, 200, 120),
+                .AutoSize = True
+            }
+
+            lblStatus = New Label With {.AutoSize = True, .ForeColor = Color.Orange}
+            lblVersion = New Label With {.AutoSize = True, .ForeColor = Color.Silver}
+            lblInstallPath = New Label With {.AutoSize = True, .ForeColor = Color.Silver, .MaximumSize = New Size(600, 0)}
+
+            pnlStatusSection.Controls.Add(lblStatusTitle, 0, 0)
+            pnlStatusSection.Controls.Add(lblStatus, 0, 1)
+            pnlStatusSection.Controls.Add(lblVersion, 0, 2)
+            pnlStatusSection.Controls.Add(lblInstallPath, 0, 3)
+
+            ' Status buttons row
+            Dim pnlStatusButtons As New FlowLayoutPanel With {
+                .AutoSize = True,
+                .FlowDirection = FlowDirection.LeftToRight,
+                .WrapContents = False,
+                .Margin = New Padding(0, 10, 0, 0),
+                .BackColor = Color.Transparent
+            }
+            btnRefresh = CreateActionButton("🔄 Erkennen", Color.FromArgb(60, 60, 80), AddressOf BtnRefresh_Click)
+            btnOpenConfig = CreateActionButton("📁 Config-Ordner", Color.FromArgb(60, 60, 80), AddressOf BtnOpenConfig_Click)
+            btnOpenConfig.Enabled = False
+            btnOpenApp = CreateActionButton("🚀 App starten", Color.FromArgb(0, 120, 70), AddressOf BtnOpenApp_Click)
+            btnOpenApp.Enabled = False
+            pnlStatusButtons.Controls.AddRange({btnRefresh, btnOpenConfig, btnOpenApp})
+
+            Dim pnlStatusWrapper As New Panel With {.AutoSize = True, .BackColor = Color.Transparent}
+            pnlStatusWrapper.Controls.Add(pnlStatusSection)
+            pnlStatusWrapper.Controls.Add(pnlStatusButtons)
+            pnlStatusSection.Dock = DockStyle.Top
+            pnlStatusButtons.Dock = DockStyle.Bottom
+
+            pnlMain.Controls.Add(pnlStatusWrapper, 0, 1)
+
+            ' Row 2: Global Settings
+            Dim pnlGlobalSection As New TableLayoutPanel With {
+                .ColumnCount = 1,
+                .RowCount = 2,
+                .AutoSize = True,
+                .BackColor = Color.Transparent,
+                .Margin = New Padding(20, 0, 20, 10)
+            }
+            pnlGlobalSection.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Section title
+            pnlGlobalSection.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' GroupBox
+
+            Dim lblGlobalTitle = New Label With {
+                .Text = "Globale Einstellungen (LosslessScaling config.json)",
+                .Font = New Font("Segoe UI", 10, FontStyle.Bold),
+                .ForeColor = Color.FromArgb(0, 200, 120),
+                .AutoSize = True
+            }
+
+            grpGlobalSettings = New GroupBox With {
+                .AutoSize = True,
+                .ForeColor = Color.Silver,
+                .FlatStyle = FlatStyle.Flat,
+                .Padding = New Padding(15),
+                .Margin = New Padding(0, 10, 0, 0)
+            }
+
+            Dim pnlGlobalContent As New TableLayoutPanel With {
+                .ColumnCount = 2,
+                .RowCount = 5,
+                .AutoSize = True,
+                .BackColor = Color.Transparent
+            }
+            pnlGlobalContent.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+            pnlGlobalContent.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+
+            ' Row 0: LSFG Enable
+            chkEnableLSFG = New CheckBox With {
+                .Text = "LSFG (Frame Generation) aktivieren",
+                .AutoSize = True,
+                .ForeColor = Color.White,
+                .Margin = New Padding(0, 0, 0, 10)
+            }
+            pnlGlobalContent.Controls.Add(chkEnableLSFG, 0, 0)
+            pnlGlobalContent.SetColumnSpan(chkEnableLSFG, 2)
+
+            ' Row 1: Auto Start
+            chkAutoStart = New CheckBox With {
+                .Text = "Mit Windows starten",
+                .AutoSize = True,
+                .ForeColor = Color.White,
+                .Margin = New Padding(0, 0, 0, 10)
+            }
+            pnlGlobalContent.Controls.Add(chkAutoStart, 0, 1)
+            pnlGlobalContent.SetColumnSpan(chkAutoStart, 2)
+
+            ' Row 2: Scale Factor
+            Dim lblScale = New Label With {.Text = "Skalierungsfaktor:", .AutoSize = True, .ForeColor = Color.Silver, .Margin = New Padding(0, 3, 10, 10)}
+            numScaleFactor = New NumericUpDown With {
+                .Width = 80,
+                .DecimalPlaces = 2,
+                .Increment = 0.25D,
+                .Minimum = 0.5D,
+                .Maximum = 4.0D,
+                .Value = 1.5D,
+                .BackColor = Color.FromArgb(35, 35, 42),
+                .ForeColor = Color.White,
+                .Margin = New Padding(0, 0, 0, 10)
+            }
+            pnlGlobalContent.Controls.Add(lblScale, 0, 2)
+            pnlGlobalContent.Controls.Add(numScaleFactor, 1, 2)
+
+            ' Row 3: Scaling Type
+            Dim lblType = New Label With {.Text = "Skalierungstyp:", .AutoSize = True, .ForeColor = Color.Silver, .Margin = New Padding(0, 3, 10, 10)}
+            cmbScalingType = New ComboBox With {
+                .Width = 250,
+                .DropDownStyle = ComboBoxStyle.DropDownList,
+                .BackColor = Color.FromArgb(35, 35, 42),
+                .ForeColor = Color.White,
+                .Margin = New Padding(0, 0, 0, 10)
+            }
+            cmbScalingType.Items.AddRange({"LSR (AMD FSR)", "NIS (NVIDIA Image Scaling)", "Integer", "Bicubic", "FSR", "Anime4K"})
+            pnlGlobalContent.Controls.Add(lblType, 0, 3)
+            pnlGlobalContent.Controls.Add(cmbScalingType, 1, 3)
+
+            ' Row 4: Frame Gen Mode
+            Dim lblFG = New Label With {.Text = "Frame Gen Modus:", .AutoSize = True, .ForeColor = Color.Silver, .Margin = New Padding(0, 3, 10, 10)}
+            cmbFrameGen = New ComboBox With {
+                .Width = 250,
+                .DropDownStyle = ComboBoxStyle.DropDownList,
+                .BackColor = Color.FromArgb(35, 35, 42),
+                .ForeColor = Color.White,
+                .Margin = New Padding(0, 0, 0, 10)
+            }
+            cmbFrameGen.Items.AddRange({"Aus", "LSFG 1x", "LSFG 2x", "LSFG 3x", "LSFG 4x", "Adaptiv"})
+            pnlGlobalContent.Controls.Add(lblFG, 0, 4)
+            pnlGlobalContent.Controls.Add(cmbFrameGen, 1, 4)
+
+            ' Apply button row
+            Dim pnlApplyBtn As New FlowLayoutPanel With {
+                .AutoSize = True,
+                .FlowDirection = FlowDirection.LeftToRight,
+                .Margin = New Padding(0, 10, 0, 0),
+                .BackColor = Color.Transparent
+            }
+            pnlGlobalContent.Controls.Add(pnlApplyBtn, 0, 5)
+            pnlGlobalContent.SetColumnSpan(pnlApplyBtn, 2)
+
+            btnApplyGlobal = CreateActionButton("💾 Globale Einstellungen speichern", Color.FromArgb(0, 120, 70), AddressOf BtnApplyGlobal_Click)
+            btnApplyGlobal.Size = New Size(250, 32)
+            btnApplyGlobal.Enabled = False
+            pnlApplyBtn.Controls.Add(btnApplyGlobal)
+
+            grpGlobalSettings.Controls.Add(pnlGlobalContent)
+            pnlGlobalSection.Controls.Add(lblGlobalTitle, 0, 0)
+            pnlGlobalSection.Controls.Add(grpGlobalSettings, 0, 1)
+
+            pnlMain.Controls.Add(pnlGlobalSection, 0, 2)
+
+            ' Row 3: Game Profiles Grid
+            Dim pnlGridSection As New TableLayoutPanel With {
+                .ColumnCount = 1,
+                .RowCount = 2,
+                .AutoSize = True,
+                .BackColor = Color.Transparent,
+                .Margin = New Padding(20, 0, 20, 10)
+            }
+            pnlGridSection.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Section title
+            pnlGridSection.RowStyles.Add(New RowStyle(SizeType.AutoSize))  ' Grid
+
+            Dim lblGridTitle = New Label With {
+                .Text = "Spiel-spezifische Profile (überschreiben globale Einstellungen)",
+                .Font = New Font("Segoe UI", 10, FontStyle.Bold),
+                .ForeColor = Color.FromArgb(0, 200, 120),
+                .AutoSize = True
+            }
+
+            dgvGameProfiles = New DataGridView With {
+                .AutoSize = True,
+                .MinimumSize = New Size(750, 250),
+                .MaximumSize = New Size(0, 250),
+                .BackgroundColor = Color.FromArgb(24, 24, 30),
+                .ForeColor = Color.White,
+                .GridColor = Color.FromArgb(60, 60, 75),
+                .BorderStyle = BorderStyle.None,
+                .AutoGenerateColumns = False,
+                .AllowUserToAddRows = False,
+                .AllowUserToDeleteRows = False,
+                .ReadOnly = True,
+                .SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                .RowHeadersVisible = False,
+                .EnableHeadersVisualStyles = False,
+                .ColumnHeadersDefaultCellStyle = New DataGridViewCellStyle With {
+                    .BackColor = Color.FromArgb(35, 35, 42),
+                    .ForeColor = Color.White,
+                    .Font = New Font("Segoe UI", 9, FontStyle.Bold)
+                },
+                .DefaultCellStyle = New DataGridViewCellStyle With {
+                    .BackColor = Color.FromArgb(24, 24, 30),
+                    .ForeColor = Color.White,
+                    .SelectionBackColor = Color.FromArgb(0, 120, 90)
+                }
+            }
+            dgvGameProfiles.Columns.AddRange({
+                New DataGridViewTextBoxColumn With {.HeaderText = "Spiel / Prozess", .DataPropertyName = "ProcessName", .Width = 200},
+                New DataGridViewTextBoxColumn With {.HeaderText = "LSFG", .DataPropertyName = "LSFGEnabled", .Width = 60},
+                New DataGridViewTextBoxColumn With {.HeaderText = "Modus", .DataPropertyName = "FrameGenMode", .Width = 100},
+                New DataGridViewTextBoxColumn With {.HeaderText = "Skalierung", .DataPropertyName = "ScalingType", .Width = 120},
+                New DataGridViewTextBoxColumn With {.HeaderText = "Faktor", .DataPropertyName = "ScaleFactor", .Width = 70},
+                New DataGridViewTextBoxColumn With {.HeaderText = "Auto-Start", .DataPropertyName = "AutoStart", .Width = 80},
+                New DataGridViewTextBoxColumn With {.HeaderText = "Zuletzt genutzt", .DataPropertyName = "LastUsed", .Width = 120}
+            })
+
+            pnlGridSection.Controls.Add(lblGridTitle, 0, 0)
+            pnlGridSection.Controls.Add(dgvGameProfiles, 0, 1)
+
+            pnlMain.Controls.Add(pnlGridSection, 0, 3)
+
+            ' Row 4: Profile Buttons
+            Dim pnlProfileButtons As New FlowLayoutPanel With {
+                .AutoSize = True,
+                .FlowDirection = FlowDirection.LeftToRight,
+                .WrapContents = False,
+                .Margin = New Padding(20, 0, 20, 10),
+                .BackColor = Color.Transparent
+            }
+            btnAddGame = CreateActionButton("➕ Spiel hinzufügen", Color.FromArgb(60, 60, 80), AddressOf BtnAddGame_Click)
+            btnAddGame.Enabled = False
+            btnEditGame = CreateActionButton("✏️ Bearbeiten", Color.FromArgb(60, 60, 80), AddressOf BtnEditGame_Click)
+            btnEditGame.Enabled = False
+            btnRemoveGame = CreateActionButton("🗑 Entfernen", Color.FromArgb(150, 50, 50), AddressOf BtnRemoveGame_Click)
+            btnRemoveGame.Enabled = False
+            pnlProfileButtons.Controls.AddRange({btnAddGame, btnEditGame, btnRemoveGame})
+
+            pnlMain.Controls.Add(pnlProfileButtons, 0, 4)
+
+            ' Row 5: Info
+            lblInfo = New Label With {
+                .Text = "Hinweis: Erfordert gekaufte Lossless Scaling App (Steam). Diese Integration liest/schreibt nur die lokale config.json. " &
+                        "Kein Code aus lsfg-vk (CC BY-NC-ND). Frame Generation läuft vollständig in der Original-App.",
+                .AutoSize = True,
+                .MaximumSize = New Size(750, 0),
+                .ForeColor = Color.Gray,
+                .Font = New Font("Segoe UI", 8F),
+                .Margin = New Padding(20, 0, 20, 20)
+            }
+            pnlMain.Controls.Add(lblInfo, 0, 5)
+
+            Me.Controls.Add(pnlMain)
+        End Sub
+
+        ''' <summary>Adds a section header label.</summary>
+        Private Function AddSection(title As String, y As Integer) As Integer
+            Dim lbl = New Label With {
+                .Text = title,
+                .Font = New Font("Segoe UI", 10, FontStyle.Bold),
+                .ForeColor = Color.FromArgb(0, 200, 120),
+                .Location = New Point(20, y),
+                .AutoSize = True
+            }
+            Me.Controls.Add(lbl)
+            Return y + 30
+        End Function
+
+        ''' <summary>Creates a styled action button.</summary>
+        Private Function CreateActionButton(text As String, backColor As Color, clickHandler As EventHandler) As Button
+            Return New Button With {
+                .Text = text,
+                .Size = New Size(140, 32),
+                .FlatStyle = FlatStyle.Flat,
+                .BackColor = backColor,
+                .ForeColor = Color.White,
+                .Font = New Font("Segoe UI", 9, FontStyle.Bold)
+            }
+        End Function
+
+        ' ============================================================
+        ' Detection & Config Loading
+        ' ============================================================
+
+        ''' <summary>Detects Lossless Scaling installation and loads version info.</summary>
+        Private Sub LoadLosslessScalingInfo()
+            _lsInstalled = False
+            _lsPath = ""
+            _lsConfigPath = ""
+            _lsVersion = ""
+
+            Try
+                ' 1. Steam Registry suchen
+                Dim steamPath = GetSteamPath()
+                If Not String.IsNullOrEmpty(steamPath) Then
+                    Dim candidate = Path.Combine(steamPath, "steamapps", "common", "Lossless Scaling")
+                    If Directory.Exists(candidate) Then
+                        _lsPath = candidate
+                        _lsInstalled = True
+                    End If
+                End If
+
+                ' 2. Falls nicht gefunden: Registry Uninstall Key
+                If Not _lsInstalled Then
+                    _lsPath = FindViaUninstallRegistry()
+                    _lsInstalled = Not String.IsNullOrEmpty(_lsPath)
+                End If
+
+                ' 3. Config-Pfad (immer gleich, unabhängig von Install-Ort)
+                _lsConfigPath = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "LosslessScaling", "config.json")
+
+                ' 4. Version aus Executable lesen
+                If _lsInstalled Then
+                    Dim exePath = Path.Combine(_lsPath, "LosslessScaling.exe")
+                    If File.Exists(exePath) Then
+                        Dim vi = FileVersionInfo.GetVersionInfo(exePath)
+                        _lsVersion = vi.FileVersion
+                    End If
+                End If
+
+                UpdateStatusUI()
+            Catch ex As Exception
+                Log($"Lossless Scaling Detection Error: {ex.Message}")
+                _lsInstalled = False
+                UpdateStatusUI()
+            End Try
+        End Sub
+
+        ''' <summary>Gets Steam installation path from registry.</summary>
+        Private Function GetSteamPath() As String
+            Try
+                Using key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\Valve\Steam")
+                    Return key?.GetValue("SteamPath")?.ToString()
+                End Using
+            Catch
+                Return ""
+            End Try
+        End Function
+
+        ''' <summary>Searches uninstall registry keys for Lossless Scaling install location.</summary>
+        Private Function FindViaUninstallRegistry() As String
+            Try
+                Dim paths = {
+                    Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\Microsoft\Windows\CurrentVersion\Uninstall"),
+                    Microsoft.Win32.Registry.LocalMachine.OpenSubKey("Software\Microsoft\Windows\CurrentVersion\Uninstall"),
+                    Microsoft.Win32.Registry.LocalMachine.OpenSubKey("Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall")
+                }
+
+                For Each baseKey In paths
+                    If baseKey Is Nothing Then Continue For
+                    For Each subKeyName In baseKey.GetSubKeyNames()
+                        Using subKey = baseKey.OpenSubKey(subKeyName)
+                            Dim displayName = subKey?.GetValue("DisplayName")?.ToString()
+                            If displayName?.Contains("Lossless Scaling", StringComparison.OrdinalIgnoreCase) = True Then
+                                Dim installLoc = subKey?.GetValue("InstallLocation")?.ToString()
+                                If Not String.IsNullOrEmpty(installLoc) AndAlso Directory.Exists(installLoc) Then
+                                    Return installLoc
+                                End If
+                            End If
+                        End Using
+                    Next
+                Next
+            Catch
+            End Try
+            Return ""
+        End Function
+
+        ''' <summary>Updates UI status based on detection results.</summary>
+        Private Sub UpdateStatusUI()
+            If _lsInstalled Then
+                lblStatus.Text = "✅ Lossless Scaling erkannt"
+                lblStatus.ForeColor = Color.LimeGreen
+                lblVersion.Text = $"Version: {If(String.IsNullOrEmpty(_lsVersion), "Unbekannt", _lsVersion)}"
+                lblInstallPath.Text = $"Pfad: {_lsPath}"
+                btnOpenConfig.Enabled = File.Exists(_lsConfigPath) OrElse Directory.Exists(Path.GetDirectoryName(_lsConfigPath))
+                btnOpenApp.Enabled = True
+                btnApplyGlobal.Enabled = True
+                btnAddGame.Enabled = True
+            Else
+                lblStatus.Text = "❌ Lossless Scaling nicht gefunden (Steam-Installation erforderlich)"
+                lblStatus.ForeColor = Color.OrangeRed
+                lblVersion.Text = ""
+                lblInstallPath.Text = "Installieren Sie Lossless Scaling über Steam ($6.99), dann klicken Sie auf 'Erkennen'."
+                btnOpenConfig.Enabled = False
+                btnOpenApp.Enabled = False
+                btnApplyGlobal.Enabled = False
+                btnAddGame.Enabled = False
+            End If
+        End Sub
+
+        ' ============================================================
+        ' Config Handling (config.json)
+        ' ============================================================
+
+        ''' <summary>Lossless Scaling config.json structure.</summary>
+        Private Class LSConfig
+            ''' <summary>Enable LSFG (Frame Generation).</summary>
+            <JsonPropertyName("enableLSFG")>
+            Public Property EnableLSFG As Boolean = False
+
+            ''' <summary>Auto-start with Windows.</summary>
+            <JsonPropertyName("autoStart")>
+            Public Property AutoStart As Boolean = False
+
+            ''' <summary>Scaling type (LSR, NIS, Integer, etc.).</summary>
+            <JsonPropertyName("scalingType")>
+            Public Property ScalingType As String = "LSR"
+
+            ''' <summary>Scale factor (0.5-4.0).</summary>
+            <JsonPropertyName("scaleFactor")>
+            Public Property ScaleFactor As Double = 1.5
+
+            ''' <summary>Frame generation mode.</summary>
+            <JsonPropertyName("frameGenMode")>
+            Public Property FrameGenMode As String = "Off"
+
+            ''' <summary>Per-game profiles.</summary>
+            <JsonPropertyName("gameProfiles")>
+            Public Property GameProfiles As Dictionary(Of String, LSGameProfile) = New Dictionary(Of String, LSGameProfile)()
+        End Class
+
+        ''' <summary>Loads global settings from config.json.</summary>
+        Private Sub LoadGlobalSettings()
+            If Not _lsInstalled OrElse Not File.Exists(_lsConfigPath) Then
+                SetDefaultGlobalUI()
+                Return
+            End If
+
+            Try
+                Dim json = File.ReadAllText(_lsConfigPath)
+                Dim config = JsonSerializer.Deserialize(Of LSConfig)(json, New JsonSerializerOptions With {.PropertyNameCaseInsensitive = True})
+                If config IsNot Nothing Then
+                    chkEnableLSFG.Checked = config.EnableLSFG
+                    chkAutoStart.Checked = config.AutoStart
+                    cmbScalingType.SelectedItem = If(config.ScalingType, "LSR")
+                    cmbFrameGen.SelectedItem = If(config.FrameGenMode, "Off")
+                    numScaleFactor.Value = CDec(Math.Clamp(config.ScaleFactor, 0.5, 4.0))
+                Else
+                    SetDefaultGlobalUI()
+                End If
+            Catch
+                SetDefaultGlobalUI()
+            End Try
+        End Sub
+
+        ''' <summary>Sets default global UI values.</summary>
+        Private Sub SetDefaultGlobalUI()
+            chkEnableLSFG.Checked = False
+            chkAutoStart.Checked = False
+            cmbScalingType.SelectedIndex = 0
+            cmbFrameGen.SelectedIndex = 0
+            numScaleFactor.Value = 1.5D
+        End Sub
+
+        ''' <summary>Loads game-specific profiles from config.json.</summary>
+        Private Sub LoadGameProfiles()
+            dgvGameProfiles.Rows.Clear()
+            If Not _lsInstalled OrElse Not File.Exists(_lsConfigPath) Then Return
+
+            Try
+                Dim json = File.ReadAllText(_lsConfigPath)
+                Dim config = JsonSerializer.Deserialize(Of LSConfig)(json, New JsonSerializerOptions With {.PropertyNameCaseInsensitive = True})
+                If config?.GameProfiles IsNot Nothing Then
+                    For Each kvp In config.GameProfiles
+                        Dim p = kvp.Value
+                        dgvGameProfiles.Rows.Add(p.ProcessName,
+                                               If(p.EnableLSFG, "✅", "❌"),
+                                               p.FrameGenMode,
+                                               p.ScalingType,
+                                               p.ScaleFactor.ToString("0.##"),
+                                               If(p.AutoStart, "✅", "❌"),
+                                               If(p.LastUsed = DateTime.MinValue, "Nie", p.LastUsed.ToString("yyyy-MM-dd HH:mm")))
+                    Next
+                End If
+            Catch
+            End Try
+
+            btnEditGame.Enabled = dgvGameProfiles.SelectedRows.Count > 0
+            btnRemoveGame.Enabled = dgvGameProfiles.SelectedRows.Count > 0
+        End Sub
+
+        ' ============================================================
+        ' Event Handlers
+        ' ============================================================
+
+        ''' <summary>Refreshes Lossless Scaling detection.</summary>
+        Private Sub BtnRefresh_Click(sender As Object, e As EventArgs)
+            LoadLosslessScalingInfo()
+        End Sub
+
+        ''' <summary>Opens the config directory in Explorer.</summary>
+        Private Sub BtnOpenConfig_Click(sender As Object, e As EventArgs)
+            Try
+                Dim dir = Path.GetDirectoryName(_lsConfigPath)
+                If Directory.Exists(dir) Then
+                    Process.Start("explorer.exe", dir)
+                Else
+                    Directory.CreateDirectory(dir)
+                    Process.Start("explorer.exe", dir)
+                End If
+            Catch ex As Exception
+                MessageBox.Show($"Fehler: {ex.Message}", "Lossless Scaling", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
+        End Sub
+
+        ''' <summary>Launches the Lossless Scaling app.</summary>
+        Private Sub BtnOpenApp_Click(sender As Object, e As EventArgs)
+            If _lsInstalled Then
+                Try
+                    Dim exePath = Path.Combine(_lsPath, "LosslessScaling.exe")
+                    If File.Exists(exePath) Then
+                        Process.Start(exePath)
+                    Else
+                        Process.Start("steam://rungameid/993090") ' Lossless Scaling Steam App ID
+                    End If
+                Catch ex As Exception
+                    MessageBox.Show($"Fehler beim Starten: {ex.Message}", "Lossless Scaling", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End Try
+            End If
+        End Sub
+
+        ''' <summary>Saves global settings to config.json.</summary>
+        Private Sub BtnApplyGlobal_Click(sender As Object, e As EventArgs)
+            If Not _lsInstalled Then Return
+
+            Try
+                Dim config As LSConfig
+                If File.Exists(_lsConfigPath) Then
+                    Dim json = File.ReadAllText(_lsConfigPath)
+                    config = JsonSerializer.Deserialize(Of LSConfig)(json, New JsonSerializerOptions With {.PropertyNameCaseInsensitive = True})
+                    If config Is Nothing Then config = New LSConfig()
+                Else
+                    config = New LSConfig()
+                End If
+
+                config.EnableLSFG = chkEnableLSFG.Checked
+                config.AutoStart = chkAutoStart.Checked
+                config.ScalingType = If(cmbScalingType.SelectedItem Is Nothing, "LSR", cmbScalingType.SelectedItem.ToString())
+                config.FrameGenMode = If(cmbFrameGen.SelectedItem Is Nothing, "Off", cmbFrameGen.SelectedItem.ToString())
+                config.ScaleFactor = CDbl(numScaleFactor.Value)
+
+                Dim outJson = JsonSerializer.Serialize(config, New JsonSerializerOptions With {
+                    .WriteIndented = True,
+                    .PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+                })
+
+                Directory.CreateDirectory(Path.GetDirectoryName(_lsConfigPath))
+                File.WriteAllText(_lsConfigPath, outJson, System.Text.Encoding.UTF8)
+
+                Log($"[LosslessScaling] Globale Config gespeichert: LSFG={config.EnableLSFG}, FG={config.FrameGenMode}, Scale={config.ScaleFactor}")
+                MessageBox.Show("Globale Einstellungen gespeichert.", "Lossless Scaling", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Catch ex As Exception
+                MessageBox.Show($"Fehler beim Speichern: {ex.Message}", "Lossless Scaling", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
+        End Sub
+
+        ''' <summary>Adds a new game profile.</summary>
+        Private Sub BtnAddGame_Click(sender As Object, e As EventArgs)
+            Using dlg As New LSGameProfileDialog()
+                If dlg.ShowDialog(Me) = DialogResult.OK AndAlso dlg.Profile IsNot Nothing Then
+                    SaveGameProfile(dlg.Profile)
+                    LoadGameProfiles()
+                End If
+            End Using
+        End Sub
+
+        ''' <summary>Edits the selected game profile.</summary>
+        Private Sub BtnEditGame_Click(sender As Object, e As EventArgs)
+            If dgvGameProfiles.SelectedRows.Count = 0 Then Return
+            Dim processName = dgvGameProfiles.SelectedRows(0).Cells(0).Value?.ToString()
+            If String.IsNullOrEmpty(processName) Then Return
+
+            LoadGameProfile(processName, Sub(profile)
+                                             Using dlg As New LSGameProfileDialog(profile)
+                                                 If dlg.ShowDialog(Me) = DialogResult.OK AndAlso dlg.Profile IsNot Nothing Then
+                                                     SaveGameProfile(dlg.Profile)
+                                                     LoadGameProfiles()
+                                                 End If
+                                             End Using
+                                         End Sub)
+        End Sub
+
+        ''' <summary>Removes the selected game profile.</summary>
+        Private Sub BtnRemoveGame_Click(sender As Object, e As EventArgs)
+            If dgvGameProfiles.SelectedRows.Count = 0 Then Return
+            Dim processName = dgvGameProfiles.SelectedRows(0).Cells(0).Value?.ToString()
+            If String.IsNullOrEmpty(processName) Then Return
+
+            If MessageBox.Show($"Profil für '{processName}' entfernen?", "Lossless Scaling",
+                               MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then
+                RemoveGameProfile(processName)
+                LoadGameProfiles()
+            End If
+        End Sub
+
+        ''' <summary>Saves a game profile to config.json.</summary>
+        Private Sub SaveGameProfile(profile As LSGameProfile)
+            Try
+                Dim config As LSConfig
+                If File.Exists(_lsConfigPath) Then
+                    Dim json = File.ReadAllText(_lsConfigPath)
+                    config = JsonSerializer.Deserialize(Of LSConfig)(json, New JsonSerializerOptions With {.PropertyNameCaseInsensitive = True})
+                    If config Is Nothing Then config = New LSConfig()
+                Else
+                    config = New LSConfig()
+                End If
+
+                profile.LastUsed = DateTime.Now
+                config.GameProfiles(profile.ProcessName) = profile
+
+                Dim outJson = JsonSerializer.Serialize(config, New JsonSerializerOptions With {
+                    .WriteIndented = True,
+                    .PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+                })
+
+                Directory.CreateDirectory(Path.GetDirectoryName(_lsConfigPath))
+                File.WriteAllText(_lsConfigPath, outJson, System.Text.Encoding.UTF8)
+
+                Log($"[LosslessScaling] Spiel-Profil gespeichert: {profile.ProcessName}")
+            Catch ex As Exception
+                MessageBox.Show($"Fehler beim Speichern: {ex.Message}", "Lossless Scaling", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
+        End Sub
+
+        ''' <summary>Loads a game profile and invokes callback with result.</summary>
+        Private Sub LoadGameProfile(processName As String, callback As Action(Of LSGameProfile))
+            If Not File.Exists(_lsConfigPath) Then
+                callback(New LSGameProfile With {.ProcessName = processName})
+                Return
+            End If
+
+            Try
+                Dim json = File.ReadAllText(_lsConfigPath)
+                Dim config = JsonSerializer.Deserialize(Of LSConfig)(json, New JsonSerializerOptions With {.PropertyNameCaseInsensitive = True})
+                If config?.GameProfiles IsNot Nothing AndAlso config.GameProfiles.ContainsKey(processName) Then
+                    callback(config.GameProfiles(processName))
+                Else
+                    callback(New LSGameProfile With {.ProcessName = processName})
+                End If
+            Catch
+                callback(New LSGameProfile With {.ProcessName = processName})
+            End Try
+        End Sub
+
+        ''' <summary>Removes a game profile from config.json.</summary>
+        Private Sub RemoveGameProfile(processName As String)
+            Try
+                If Not File.Exists(_lsConfigPath) Then Return
+                Dim json = File.ReadAllText(_lsConfigPath)
+                Dim config = JsonSerializer.Deserialize(Of LSConfig)(json, New JsonSerializerOptions With {.PropertyNameCaseInsensitive = True})
+                If config?.GameProfiles IsNot Nothing AndAlso config.GameProfiles.Remove(processName) Then
+                    Dim outJson = JsonSerializer.Serialize(config, New JsonSerializerOptions With {
+                        .WriteIndented = True,
+                        .PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+                    })
+                    File.WriteAllText(_lsConfigPath, outJson, System.Text.Encoding.UTF8)
+                    Log($"[LosslessScaling] Spiel-Profil entfernt: {processName}")
+                End If
+            Catch ex As Exception
+                MessageBox.Show($"Fehler beim Entfernen: {ex.Message}", "Lossless Scaling", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
+        End Sub
+
+        ''' <summary>Logs a message to the change log.</summary>
+        Private Sub Log(message As String)
+            _changeLog.LogChange("LosslessScaling", ChangeAction.RegistryChanged, "Log", "", message, True, message, False)
+        End Sub
+
+    End Class
+
+    ''' <summary>Lossless Scaling per-game profile data.</summary>
+    Public Class LSGameProfile
+        ''' <summary>Process name (e.g., "cyberpunk2077.exe").</summary>
+        <JsonPropertyName("processName")>
+        Public Property ProcessName As String = ""
+
+        ''' <summary>Enable LSFG for this game.</summary>
+        <JsonPropertyName("enableLSFG")>
+        Public Property EnableLSFG As Boolean = False
+
+        ''' <summary>Frame generation mode (Off, LSFG 1x-4x, Adaptiv).</summary>
+        <JsonPropertyName("frameGenMode")>
+        Public Property FrameGenMode As String = "Off"
+
+        ''' <summary>Scaling type (LSR, NIS, Integer, etc.).</summary>
+        <JsonPropertyName("scalingType")>
+        Public Property ScalingType As String = "LSR"
+
+        ''' <summary>Scale factor (0.5-4.0).</summary>
+        <JsonPropertyName("scaleFactor")>
+        Public Property ScaleFactor As Double = 1.5
+
+        ''' <summary>Auto-start with game.</summary>
+        <JsonPropertyName("autoStart")>
+        Public Property AutoStart As Boolean = False
+
+        ''' <summary>Last used timestamp.</summary>
+        <JsonPropertyName("lastUsed")>
+        Public Property LastUsed As DateTime = DateTime.MinValue
+    End Class
+
+    ''' <summary>
+    ''' Dialog für Spiel-spezifisches Lossless Scaling Profil.
+    ''' </summary>
+    Public Class LSGameProfileDialog
+        Inherits Form
+
+        Private ReadOnly _profileData As LSGameProfile
+        Private txtProcessName As TextBox
+        Private chkEnableLSFG As CheckBox
+        Private cmbFrameGen As ComboBox
+        Private cmbScalingType As ComboBox
+        Private numScaleFactor As NumericUpDown
+        Private chkAutoStart As CheckBox
+
+        ''' <summary>Gets the edited profile.</summary>
+        Public Property Profile As LSGameProfile
+
+        ''' <summary>Initializes a new dialog for a new profile.</summary>
+        Public Sub New()
+            Me.New(New LSGameProfile())
+        End Sub
+
+        ''' <summary>Initializes a new dialog for editing an existing profile.</summary>
+        Public Sub New(existingProfile As LSGameProfile)
+            _profileData = existingProfile
+            InitializeComponent()
+            LoadProfile()
+        End Sub
+
+        ''' <summary>Initializes the dialog UI components.</summary>
+        Private Sub InitializeComponent()
+            Me.Text = "Lossless Scaling - Spiel Profil"
+            Me.Size = New Size(450, 400)
+            Me.StartPosition = FormStartPosition.CenterParent
+            Me.FormBorderStyle = FormBorderStyle.FixedDialog
+            Me.MaximizeBox = False
+            Me.MinimizeBox = False
+            Me.BackColor = Color.FromArgb(24, 24, 30)
+            Me.ForeColor = Color.White
+            Me.Font = New Font("Segoe UI", 9F)
+
+            Dim y As Integer = 20
+
+            txtProcessName = New TextBox With {.Width = 380, .BackColor = Color.FromArgb(35, 35, 42), .ForeColor = Color.White}
+            y = AddField("Prozessname (z.B. cyberpunk2077.exe):", txtProcessName, y)
+
+            chkEnableLSFG = New CheckBox With {.Text = "LSFG für dieses Spiel aktivieren", .ForeColor = Color.White, .AutoSize = True, .Location = New Point(20, y)}
+            Me.Controls.Add(chkEnableLSFG)
+            y += 30
+
+            cmbFrameGen = New ComboBox With {.Width = 380, .DropDownStyle = ComboBoxStyle.DropDownList, .BackColor = Color.FromArgb(35, 35, 42), .ForeColor = Color.White}
+            cmbFrameGen.Items.AddRange({"Aus", "LSFG 1x", "LSFG 2x", "LSFG 3x", "LSFG 4x", "Adaptiv"})
+            y = AddField("Frame Gen Modus:", cmbFrameGen, y)
+
+            cmbScalingType = New ComboBox With {.Width = 380, .DropDownStyle = ComboBoxStyle.DropDownList, .BackColor = Color.FromArgb(35, 35, 42), .ForeColor = Color.White}
+            cmbScalingType.Items.AddRange({"LSR (AMD FSR)", "NIS (NVIDIA Image Scaling)", "Integer", "Bicubic", "FSR", "Anime4K"})
+            y = AddField("Skalierungstyp:", cmbScalingType, y)
+
+            numScaleFactor = New NumericUpDown With {.Width = 100, .DecimalPlaces = 2, .Increment = 0.25D, .Minimum = 0.5D, .Maximum = 4.0D, .Value = 1.5D, .BackColor = Color.FromArgb(35, 35, 42), .ForeColor = Color.White}
+            y = AddField("Skalierungsfaktor:", numScaleFactor, y)
+
+            chkAutoStart = New CheckBox With {.Text = "Auto-Start mit Spiel", .ForeColor = Color.White, .AutoSize = True, .Location = New Point(20, y)}
+            Me.Controls.Add(chkAutoStart)
+            y += 40
+
+            Dim btnOk = New Button With {.Text = "OK", .Location = New Point(280, y), .Size = New Size(100, 32), .FlatStyle = FlatStyle.Flat, .BackColor = Color.FromArgb(0, 170, 90), .ForeColor = Color.White, .DialogResult = DialogResult.OK}
+            Dim btnCancel = New Button With {.Text = "Abbrechen", .Location = New Point(170, y), .Size = New Size(100, 32), .FlatStyle = FlatStyle.Flat, .BackColor = Color.FromArgb(70, 70, 85), .ForeColor = Color.White, .DialogResult = DialogResult.Cancel}
+
+            AddHandler btnOk.Click, AddressOf BtnOk_Click
+
+            Me.Controls.AddRange({btnOk, btnCancel})
+            Me.AcceptButton = btnOk
+            Me.CancelButton = btnCancel
+        End Sub
+
+        ''' <summary>Adds a labeled field to the dialog.</summary>
+        Private Function AddField(labelText As String, control As Control, y As Integer) As Integer
+            Dim lbl = New Label With {.Text = labelText, .Location = New Point(20, y + 3), .AutoSize = True, .ForeColor = Color.Silver}
+            control.Location = New Point(20, y + 25)
+            Me.Controls.AddRange({lbl, control})
+            Return y + 55
+        End Function
+
+        ''' <summary>Loads profile data into UI controls.</summary>
+        Private Sub LoadProfile()
+            txtProcessName.Text = _profileData.ProcessName
+            chkEnableLSFG.Checked = _profileData.EnableLSFG
+            cmbFrameGen.SelectedItem = If(String.IsNullOrEmpty(_profileData.FrameGenMode), "Aus", _profileData.FrameGenMode)
+            cmbScalingType.SelectedItem = If(String.IsNullOrEmpty(_profileData.ScalingType), "LSR (AMD FSR)", _profileData.ScalingType)
+            numScaleFactor.Value = CDec(Math.Clamp(_profileData.ScaleFactor, 0.5, 4.0))
+            chkAutoStart.Checked = _profileData.AutoStart
+        End Sub
+
+        ''' <summary>Validates input and creates the profile result.</summary>
+        Private Sub BtnOk_Click(sender As Object, e As EventArgs)
+            If String.IsNullOrWhiteSpace(txtProcessName.Text) Then
+                MessageBox.Show("Prozessname ist erforderlich.", "Lossless Scaling", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Me.DialogResult = DialogResult.None
+                Return
+            End If
+
+            Profile = New LSGameProfile With {
+                .ProcessName = txtProcessName.Text.Trim(),
+                .EnableLSFG = chkEnableLSFG.Checked,
+                .FrameGenMode = If(cmbFrameGen.SelectedItem Is Nothing, "Aus", cmbFrameGen.SelectedItem.ToString()),
+                .ScalingType = If(cmbScalingType.SelectedItem Is Nothing, "LSR (AMD FSR)", cmbScalingType.SelectedItem.ToString()),
+                .ScaleFactor = CDbl(numScaleFactor.Value),
+                .AutoStart = chkAutoStart.Checked,
+                .LastUsed = _profileData.LastUsed
+            }
+        End Sub
+
+    End Class
+
+End Namespace

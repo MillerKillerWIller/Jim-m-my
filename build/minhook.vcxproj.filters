@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party\minhook-1.3.4\src\buffer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party\minhook-1.3.4\src\hook.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party\minhook-1.3.4\src\trampoline.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party\minhook-1.3.4\src\hde\hde64.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party\minhook-1.3.4\src\hde\hde32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{065FEC69-E1AA-387D-8B34-B496C901CE7F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

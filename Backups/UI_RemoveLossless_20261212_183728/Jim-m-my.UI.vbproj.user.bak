@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="MainForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Modules\ModuleBackgroundAppManager.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Modules\ModuleDashboard.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Modules\ModuleGameProfileManager.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Modules\ModuleGamingOptimizer.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Modules\ModuleLosslessScaling.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Modules\ModuleOverlayHookManager.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Modules\ModulePerformanceMonitor.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Modules\ModuleSystemRestoreManager.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Modules\ModuleWindowsTweakManager.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="SettingsDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

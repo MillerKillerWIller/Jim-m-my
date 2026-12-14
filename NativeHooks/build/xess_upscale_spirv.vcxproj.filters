@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\d01e8227a0e88ab2228752033c3fd9fd\xess_upscale.spv.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\2650fbc0ecf01a99e45841661e2eda68\xess_upscale_spirv.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\xess_upscale_spirv" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{7DCCFC37-8ADD-37D4-BB1A-1DBDFEBBC7DD}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

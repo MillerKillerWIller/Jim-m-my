@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\d3d11_hook\d3d11_hook.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\d3d11_hook\upscaling_dispatch_d3d11.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\common\ipc_named_pipe.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\common\config_parser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\src\common\logging.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{A0D743E2-F96B-37DD-B7C1-1F1E1D7BC08E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

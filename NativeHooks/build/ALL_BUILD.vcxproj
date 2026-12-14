@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ResolveNugetPackages>false</ResolveNugetPackages>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{429B882C-EB13-3394-82FC-2E4E31543A07}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>ALL_BUILD</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\include;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party;C:\VulkanSDK\1.4.363.1\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\include;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party;C:\VulkanSDK\1.4.363.1\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\include;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party;C:\VulkanSDK\1.4.363.1\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\include;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\third_party;C:\VulkanSDK\1.4.363.1\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build" --check-stamp-file "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">A:\CMake\share\cmake-3.31\Modules\CMakeCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCXXInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeGenericSystem.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeRCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\CMakeCommonCompilerMacros.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;A:\CMake\share\cmake-3.31\Modules\FindVulkan.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCXXLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeCXXCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeRCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeSystem.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\layer_manifest.json.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build" --check-stamp-file "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">A:\CMake\share\cmake-3.31\Modules\CMakeCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCXXInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeGenericSystem.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeRCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\CMakeCommonCompilerMacros.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;A:\CMake\share\cmake-3.31\Modules\FindVulkan.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCXXLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeCXXCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeRCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeSystem.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\layer_manifest.json.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build" --check-stamp-file "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">A:\CMake\share\cmake-3.31\Modules\CMakeCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCXXInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeGenericSystem.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeRCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\CMakeCommonCompilerMacros.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;A:\CMake\share\cmake-3.31\Modules\FindVulkan.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCXXLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeCXXCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeRCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeSystem.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\layer_manifest.json.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build" --check-stamp-file "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">A:\CMake\share\cmake-3.31\Modules\CMakeCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCXXInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeGenericSystem.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeRCInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake;A:\CMake\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\CMakeCommonCompilerMacros.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Compiler\MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;A:\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;A:\CMake\share\cmake-3.31\Modules\FindVulkan.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCXXLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Linker\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-C.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC-CXX.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows-MSVC.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\Windows.cmake;A:\CMake\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeCXXCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeRCCompiler.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\3.31.5\CMakeSystem.cmake;G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\layer_manifest.json.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\ZERO_CHECK.vcxproj">
+      <Project>{9D5C6589-B9C1-38BB-80B8-2A5980DAF516}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\jimmy_config_selftest.vcxproj">
+      <Project>{C3827BD5-11A6-3DE9-B752-C6BF847D6F75}</Project>
+      <Name>jimmy_config_selftest</Name>
+    </ProjectReference>
+    <ProjectReference Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\jimmy_d3d11_hook.vcxproj">
+      <Project>{DAA663EF-916D-3A13-B571-0331F81AAD1A}</Project>
+      <Name>jimmy_d3d11_hook</Name>
+    </ProjectReference>
+    <ProjectReference Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\jimmy_d3d11_hook_smoketest.vcxproj">
+      <Project>{5DF67391-A767-3DCE-A212-AB9E088D7340}</Project>
+      <Name>jimmy_d3d11_hook_smoketest</Name>
+    </ProjectReference>
+    <ProjectReference Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\jimmy_manifest_generator.vcxproj">
+      <Project>{8EB7C92E-3E2F-33BC-88C2-0893F16B86E3}</Project>
+      <Name>jimmy_manifest_generator</Name>
+    </ProjectReference>
+    <ProjectReference Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\jimmy_vulkan_layer.vcxproj">
+      <Project>{06506103-EB80-39CB-B8F2-F04CD9E03402}</Project>
+      <Name>jimmy_vulkan_layer</Name>
+    </ProjectReference>
+    <ProjectReference Include="G:\KI Projekte\Local Projekt\Jim-m-my\NativeHooks\build\minhook.vcxproj">
+      <Project>{CD6A2B44-CE47-3822-B11B-5C2C75F582CF}</Project>
+      <Name>minhook</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

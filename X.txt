@@ -1,0 +1,1 @@
+Führe TASK-001 bis TASK-005 nun weiter aus benutze die nötigen SDK ordner die ich dir bereit gestellt habe, Führe weiterhin die PROJECT_HANDOVER liste , streiche alles was du schon erledigt hast das dort nur noch deine aufgaben und fehler stehen fange an  alle anweisungen dazu stehen in "PROJECT_HANDOVER.md" Führe weiterhin Detailiert PROJECT_HANDOVER weiter

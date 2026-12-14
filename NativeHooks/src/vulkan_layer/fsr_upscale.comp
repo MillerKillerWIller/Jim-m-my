@@ -1,0 +1,31 @@
+#version 460
+
+layout(set = 0, binding = 0) uniform sampler2D inputImage;
+layout(set = 0, binding = 5, rgba8) uniform image2D outputImage;
+
+layout(push_constant) uniform PushConstants {
+    vec2 scale;
+    float sharpness;
+    uint mode;
+    uint frameGenMode;
+    uint frameIndex;
+} pushConstants;
+
+void main() {
+    if (pushConstants.mode == 0) {
+        vec2 uv = vec2(gl_GlobalInvocationID.xy) / vec2(imageSize(outputImage));
+        vec4 color = texture(inputImage, uv);
+        imageStore(outputImage, ivec2(gl_GlobalInvocationID.xy), color);
+        return;
+    }
+    
+    ivec2 outputSize = imageSize(outputImage);
+    
+    if (gl_GlobalInvocationID.x >= uint(imageSize(outputImage).x) || gl_GlobalInvocationID.y >= uint(outputSize.y)) {
+        return;
+    }
+    
+    vec2 uv = vec2(gl_GlobalInvocationID.xy) / vec2(imageSize(outputImage));
+    vec4 color = texture(inputImage, uv);
+    imageStore(outputImage, ivec2(gl_GlobalInvocationID.xy), vec4(1.0, 0.0, 0.0, 1.0));
+}

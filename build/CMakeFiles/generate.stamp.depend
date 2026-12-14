@@ -1,0 +1,35 @@
+# CMake generation dependency list for this directory.
+A:/CMake/share/cmake-3.31/Modules/CMakeCInformation.cmake
+A:/CMake/share/cmake-3.31/Modules/CMakeCXXInformation.cmake
+A:/CMake/share/cmake-3.31/Modules/CMakeCommonLanguageInclude.cmake
+A:/CMake/share/cmake-3.31/Modules/CMakeGenericSystem.cmake
+A:/CMake/share/cmake-3.31/Modules/CMakeInitializeConfigs.cmake
+A:/CMake/share/cmake-3.31/Modules/CMakeLanguageInformation.cmake
+A:/CMake/share/cmake-3.31/Modules/CMakeRCInformation.cmake
+A:/CMake/share/cmake-3.31/Modules/CMakeSystemSpecificInformation.cmake
+A:/CMake/share/cmake-3.31/Modules/CMakeSystemSpecificInitialize.cmake
+A:/CMake/share/cmake-3.31/Modules/Compiler/CMakeCommonCompilerMacros.cmake
+A:/CMake/share/cmake-3.31/Modules/Compiler/MSVC-C.cmake
+A:/CMake/share/cmake-3.31/Modules/Compiler/MSVC-CXX.cmake
+A:/CMake/share/cmake-3.31/Modules/Compiler/MSVC.cmake
+A:/CMake/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake
+A:/CMake/share/cmake-3.31/Modules/FindPackageMessage.cmake
+A:/CMake/share/cmake-3.31/Modules/FindVulkan.cmake
+A:/CMake/share/cmake-3.31/Modules/Internal/CMakeCLinkerInformation.cmake
+A:/CMake/share/cmake-3.31/Modules/Internal/CMakeCXXLinkerInformation.cmake
+A:/CMake/share/cmake-3.31/Modules/Internal/CMakeCommonLinkerInformation.cmake
+A:/CMake/share/cmake-3.31/Modules/Platform/Linker/Windows-MSVC-C.cmake
+A:/CMake/share/cmake-3.31/Modules/Platform/Linker/Windows-MSVC-CXX.cmake
+A:/CMake/share/cmake-3.31/Modules/Platform/Linker/Windows-MSVC.cmake
+A:/CMake/share/cmake-3.31/Modules/Platform/Windows-Initialize.cmake
+A:/CMake/share/cmake-3.31/Modules/Platform/Windows-MSVC-C.cmake
+A:/CMake/share/cmake-3.31/Modules/Platform/Windows-MSVC-CXX.cmake
+A:/CMake/share/cmake-3.31/Modules/Platform/Windows-MSVC.cmake
+A:/CMake/share/cmake-3.31/Modules/Platform/Windows.cmake
+A:/CMake/share/cmake-3.31/Modules/Platform/WindowsPaths.cmake
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/CMakeLists.txt
+G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/layer_manifest.json.in
+G:/KI Projekte/Local Projekt/Jim-m-my/build/CMakeFiles/3.31.5/CMakeCCompiler.cmake
+G:/KI Projekte/Local Projekt/Jim-m-my/build/CMakeFiles/3.31.5/CMakeCXXCompiler.cmake
+G:/KI Projekte/Local Projekt/Jim-m-my/build/CMakeFiles/3.31.5/CMakeRCCompiler.cmake
+G:/KI Projekte/Local Projekt/Jim-m-my/build/CMakeFiles/3.31.5/CMakeSystem.cmake

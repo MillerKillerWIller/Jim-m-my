@@ -1,0 +1,10 @@
+^G:\KI PROJEKTE\LOCAL PROJEKT\JIM-M-MY\NATIVEHOOKS\CMAKELISTS.TXT
+setlocal
+A:\CMake\bin\cmake.exe "-SG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks" "-BG:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build" --check-stamp-file "G:/KI Projekte/Local Projekt/Jim-m-my/NativeHooks/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

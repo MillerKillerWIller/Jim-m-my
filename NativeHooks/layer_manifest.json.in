@@ -1,0 +1,14 @@
+{
+  "file_format_version": "1.1.2",
+  "layer": {
+    "name": "VK_LAYER_JIMMY_UPSCALING",
+    "type": "GLOBAL",
+    "library_path": "./jimmy_vulkan_layer.dll",
+    "api_version": "@VULKAN_API_VERSION@",
+    "implementation_version": "1",
+    "description": "Jim-My Upscaling Layer - FSR/XeSS Integration",
+    "disable_environment": {
+      "JIMMY_UPSCALING_DISABLED": "1"
+    }
+  }
+}
